@@ -1,56 +1,207 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Stats</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadísticas – {{ $name }}</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            min-height: 100vh;
+            background-color: #f7f3ef;
+            font-family: 'Source Sans 3', sans-serif;
+        }
+
+
+.navbar {
+            background: #1a1714;
+            padding: 0.9rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #c0392b;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nav-badge {
+            width: 36px; height: 36px;
+            background: #c0392b;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .nav-badge svg { width: 18px; height: 18px; fill: #fff; }
+
+        .nav-sub {
+            font-size: 10px; font-weight: 600;
+            letter-spacing: 0.1em; text-transform: uppercase;
+            color: #c0392b; margin-bottom: 2px;
+        }
+
+        .nav-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem; color: #f7f3ef;
+        }
+
+        .btn-logout {
+            background: transparent;
+            border: 0.5px solid #c0392b;
+            color: #c0392b;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 12px; font-weight: 600;
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            letter-spacing: 0.03em;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .btn-logout:hover { background: #c0392b; color: #fff; }
+
+
+        .stats-wrap {
+            max-width: 640px;
+            margin: 0 auto;
+            margin-top: 2%
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0.45rem 1rem;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4a4540;
+            background: #fff;
+            border: 0.5px solid #d5cdc4;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: background 0.15s, border-color 0.15s, color 0.15s;
+        }
+
+        .back-btn:hover {
+            background: #f0ece7;
+            border-color: #c0392b;
+            color: #c0392b;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: #1a1714;
+        }
+
+        .page-title span { color: #c0392b; }
+
+        .q-card {
+            background: #fff;
+            border-radius: 16px;
+            border: 0.5px solid #e0d9d1;
+            padding: 1.5rem 1.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .q-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #c0392b;
+            margin-bottom: 0.25rem;
+        }
+
+        .q-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1714;
+            line-height: 1.4;
+            margin-bottom: 1.25rem;
+        }
+
+        .bar-row { margin-bottom: 0.9rem; }
+        .bar-row:last-child { margin-bottom: 0; }
+
+        .bar-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.3rem;
+        }
+
+        .bar-label { font-size: 13px; color: #4a4540; font-weight: 500; }
+
+        .bar-pct { font-size: 13px; font-weight: 700; color: #c0392b; }
+
+        .bar-track {
+            height: 8px;
+            background: #f0ece7;
+            border-radius: 50px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 50px;
+            background: linear-gradient(90deg, #c0392b, #e05a4a);
+        }
+
+        .bar-fill.low { background: #d5cdc4; }
+    </style>
 </head>
 
-<body class="bg-light">
+<body>
 
-<div class="container py-5">
+    @include('layouts.navbar')
+<div class="stats-wrap">
 
-   <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="top-bar">
+        <a href="/admin/surveys" class="back-btn">&larr; Volver</a>
+        <h1 class="page-title">Estadísticas &mdash; <span>{{ $name }}</span></h1>
+    </div>
 
-    <a href="/admin/surveys" class="btn btn-outline-dark">
-    ← Back
-</a>
-
-    <h4 class="mb-0">
-        📊 Estadísticas - {{ $name }}
-    </h4>
-
-</div>
-
+    @php $i = 1; @endphp
     @foreach($stats as $question => $answers)
-        <div class="card mb-4 shadow-sm">
-            <div class="card-body">
+        <div class="q-card">
+            <p class="q-label">Pregunta {{ $i++ }}</p>
+            <p class="q-title">{{ $question }}</p>
 
-                <h5 class="mb-3 text-primary">
-                    {{ strtoupper($question) }}
-                </h5>
-
-                @foreach($answers as $answer => $percentage)
-                    <div class="mb-2">
-                        <strong>{{ $answer }}</strong>
-
-                        <div class="progress">
-                            <div
-                                class="progress-bar"
-                                role="progressbar"
-                                style="width: {{ $percentage }}%">
-                                {{ $percentage }}%
-                            </div>
+            @foreach($answers as $answer => $percentage)
+                <div class="bar-row">
+                    <div class="bar-meta">
+                        <span class="bar-label">{{ $answer }}</span>
+                        <span class="bar-pct">{{ $percentage }}%</span>
+                    </div>
+                    <div class="bar-track">
+                        <div class="bar-fill {{ $percentage < 20 ? 'low' : '' }}"
+                             style="width: {{ $percentage }}%">
                         </div>
                     </div>
-                @endforeach
-
-            </div>
+                </div>
+            @endforeach
         </div>
     @endforeach
 
 </div>
-
 </body>
 </html>
