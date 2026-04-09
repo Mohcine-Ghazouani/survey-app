@@ -22,11 +22,10 @@
                 <div class="card shadow-sm mb-4 border-0">
                     <div class="card-body text-center">
                         <h4 class="text-danger fw-bold">
-                            Encuesta de Calidad Educativa
+                            Encuesta de Calidad Educativa - El Centro Sociocultural <br>
+                            Lerchundi de Tanger
                         </h4>
-                        <p class="mb-0">
-                            Centro Sociocultural Lerchundi Tanger
-                        </p>
+
                     </div>
                 </div>
 

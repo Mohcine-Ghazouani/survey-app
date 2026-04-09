@@ -12,8 +12,8 @@
 
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
     <div class="container">
-        <a class="navbar-brand fw-bold text-danger" href="#">
-            Centro Sociocultural Lerchundi
+        <a class="navbar-brand fw-bold text-light" href="#">
+            Encuesta de Calidad Educativa - El Centro Sociocultural Lerchundi de Tanger
         </a>
 
         <div class="ms-auto">
