@@ -36,9 +36,15 @@ class SurveyController extends Controller
         return redirect('/')->with('success', 'Encuesta enviada correctamente ✅');
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        $surveys = Survey::latest()->get(); // get all data
+        $query = Survey::query();
+
+        if ($request->teacher_name) {
+            $query->where('teacher_name', 'like', '%' . $request->teacher_name . '%');
+        }
+        $surveys = $query->latest()->get();
+
         return view('admin.index', compact('surveys'));
     }
 }
