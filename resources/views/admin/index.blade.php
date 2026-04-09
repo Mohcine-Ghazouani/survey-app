@@ -11,21 +11,21 @@
 <body class="bg-light">
 
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
-    <div class="container">
-        <a class="navbar-brand fw-bold text-light" href="#">
-            Encuesta de Calidad Educativa - El Centro Sociocultural Lerchundi de Tanger
-        </a>
+        <div class="container">
+            <a class="navbar-brand fw-bold text-light" href="#">
+                Encuesta de Calidad Educativa - El Centro Sociocultural Lerchundi de Tanger
+            </a>
 
-        <div class="ms-auto">
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button class="btn btn-outline-danger btn-sm">
-                    Logout
-                </button>
-            </form>
+            <div class="ms-auto">
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button class="btn btn-outline-danger btn-sm">
+                        Logout
+                    </button>
+                </form>
+            </div>
         </div>
-    </div>
-</nav>
+    </nav>
 
     <div class="container py-4">
 
@@ -36,27 +36,22 @@
             <div class="card-body table-responsive">
                 <div class="d-flex justify-content-end mb-3">
 
-    <form method="GET" action="/admin/surveys" class="d-flex" style="max-width: 400px;">
+                    <form method="GET" action="/admin/surveys" class="d-flex" style="max-width: 400px;">
 
-        <input
-            type="search"
-            name="teacher_name"
-            class="form-control me-2"
-            placeholder="Search teacher..."
-            value="{{ request('teacher_name') }}"
-        >
+                        <input type="search" name="teacher_name" class="form-control me-2"
+                            placeholder="Search teacher..." value="{{ request('teacher_name') }}">
 
-        <button class="btn btn-primary me-2">
-            Search
-        </button>
+                        <button class="btn btn-primary me-2">
+                            Search
+                        </button>
 
-        <a href="/admin/surveys" class="btn btn-secondary">
-            Reset
-        </a>
+                        <a href="/admin/surveys" class="btn btn-secondary">
+                            Reset
+                        </a>
 
-    </form>
+                    </form>
 
-</div>
+                </div>
 
                 <table class="table table-bordered table-hover align-middle">
 
@@ -72,6 +67,7 @@
                             <th>Q3</th>
                             <th>Q4</th>
                             <th>Date</th>
+                            <th>Stats</th>
                         </tr>
                     </thead>
 
@@ -89,6 +85,11 @@
                                 <td>{{ $survey->q3 }}</td>
                                 <td>{{ $survey->q4 }}</td>
                                 <td>{{ $survey->date }}</td>
+                                <td>
+                                    <a href="/admin/teacher/{{ $survey->teacher_name }}" class="btn btn-info btn-sm">
+                                        Stats
+                                    </a>
+                                </td>
                             </tr>
                         @empty
                             <tr>

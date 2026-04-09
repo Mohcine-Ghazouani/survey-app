@@ -20,3 +20,5 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::get('/admin/surveys', [SurveyController::class, 'index'])
     ->middleware('auth');
+Route::get('/admin/teacher/{name}', [SurveyController::class, 'teacherStats'])
+    ->middleware('auth');

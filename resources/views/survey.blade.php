@@ -35,17 +35,17 @@
 
                         <div class="mb-3">
                             <label class="form-label">Edad:</label>
-                            <input type="number" name="age" class="form-control">
+                            <input required type="number" name="age" class="form-control">
                         </div>
 
                         <div class="mb-3">
                             <label class="form-label">Fecha:</label>
-                            <input type="date" name="date" class="form-control">
+                            <input required type="date" name="date" class="form-control">
                         </div>
 
                         <div class="mb-3">
                             <label class="form-label">Idioma que estudia:</label>
-                            <input type="text" name="language" class="form-control">
+                            <input required type="text" name="language" class="form-control">
                         </div>
 
                         <div class="mb-3">
@@ -60,7 +60,7 @@
 
                         <div class="mb-3">
                             <label class="form-label">Nombre del profesor:</label>
-                            <input type="text" name="teacher_name" class="form-control">
+                            <input required type="text" name="teacher_name" class="form-control">
                         </div>
 
                         <div class="alert alert-warning text-center mt-3">
@@ -82,10 +82,10 @@
                                 1. ¿El profesor/a muestra un conocimiento adecuado del idioma que ensena?
                             </p>
 
-                            <div class="form-check"><input class="form-check-input" type="radio" name="q1" value="Muy adecuado"> <label class="form-check-label">Muy adecuado</label></div>
-                            <div class="form-check"><input class="form-check-input" type="radio" name="q1" value="Adecuado"> <label class="form-check-label">Adecuado</label></div>
-                            <div class="form-check"><input class="form-check-input" type="radio" name="q1" value="Poco adecuado"> <label class="form-check-label">Poco adecuado</label></div>
-                            <div class="form-check"><input class="form-check-input" type="radio" name="q1" value="Inadecuado"> <label class="form-check-label">Inadecuado</label></div>
+                            <div class="form-check"><input required class="form-check-input " type="radio" name="q1" value="Muy adecuado"> <label class="form-check-label">Muy adecuado</label></div>
+                            <div class="form-check"><input required class="form-check-input " type="radio" name="q1" value="Adecuado"> <label class="form-check-label">Adecuado</label></div>
+                            <div class="form-check"><input required class="form-check-input " type="radio" name="q1" value="Poco adecuado"> <label class="form-check-label">Poco adecuado</label></div>
+                            <div class="form-check"><input required class="form-check-input " type="radio" name="q1" value="Inadecuado"> <label class="form-check-label">Inadecuado</label></div>
                         </div>
 
                         <!-- Q2 -->
@@ -94,10 +94,10 @@
                                 2. ¿El docentecumple con los horarios y la puntualidad establecidos para las clases?
                             </p>
 
-                            <div class="form-check"><input class="form-check-input" type="radio" name="q2" value="Siempre"> <label class="form-check-label">Siempre</label></div>
-                            <div class="form-check"><input class="form-check-input" type="radio" name="q2" value="A veces"> <label class="form-check-label">A veces</label></div>
-                            <div class="form-check"><input class="form-check-input" type="radio" name="q2" value="Casi nunca"> <label class="form-check-label">Casi nunca</label></div>
-                            <div class="form-check"><input class="form-check-input" type="radio" name="q2" value="Nunca"> <label class="form-check-label">Nunca</label></div>
+                            <div class="form-check"><input required class="form-check-input " type="radio" name="q2" value="Siempre"> <label class="form-check-label">Siempre</label></div>
+                            <div class="form-check"><input required class="form-check-input " type="radio" name="q2" value="A veces"> <label class="form-check-label">A veces</label></div>
+                            <div class="form-check"><input required class="form-check-input " type="radio" name="q2" value="Casi nunca"> <label class="form-check-label">Casi nunca</label></div>
+                            <div class="form-check"><input required class="form-check-input " type="radio" name="q2" value="Nunca"> <label class="form-check-label">Nunca</label></div>
                         </div>
 
                         <!-- Q3 -->
@@ -106,10 +106,10 @@
                                 3. ¿El profesor/a muestra accesible y dispuesto a resolver dudas en clases?
                             </p>
 
-                            <div class="form-check"><input class="form-check-input" type="radio" name="q3" value="Siempre"> <label class="form-check-label">Siempre</label></div>
-                            <div class="form-check"><input class="form-check-input" type="radio" name="q3" value="A veces"> <label class="form-check-label">A veces</label></div>
-                            <div class="form-check"><input class="form-check-input" type="radio" name="q3" value="Casi nunca"> <label class="form-check-label">Casi nunca</label></div>
-                            <div class="form-check"><input class="form-check-input" type="radio" name="q3" value="Nunca"> <label class="form-check-label">Nunca</label></div>
+                            <div class="form-check"><input required class="form-check-input " type="radio" name="q3" value="Siempre"> <label class="form-check-label">Siempre</label></div>
+                            <div class="form-check"><input required class="form-check-input " type="radio" name="q3" value="A veces"> <label class="form-check-label">A veces</label></div>
+                            <div class="form-check"><input required class="form-check-input " type="radio" name="q3" value="Casi nunca"> <label class="form-check-label">Casi nunca</label></div>
+                            <div class="form-check"><input required class="form-check-input " type="radio" name="q3" value="Nunca"> <label class="form-check-label">Nunca</label></div>
                         </div>
 
                         <!-- Q4 -->
@@ -118,10 +118,10 @@
                                 4. ¿El docente utiliza una variedad de recursos y materiales para hacer les clases interesantes y dinamicas?
                             </p>
 
-                            <div class="form-check"><input class="form-check-input" type="radio" name="q4" value="Siempre"> <label class="form-check-label">Siempre</label></div>
-                            <div class="form-check"><input class="form-check-input" type="radio" name="q4" value="A veces"> <label class="form-check-label">A veces</label></div>
-                            <div class="form-check"><input class="form-check-input" type="radio" name="q4" value="Casi nunca"> <label class="form-check-label">Casi nunca</label></div>
-                            <div class="form-check"><input class="form-check-input" type="radio" name="q4" value="Nunca"> <label class="form-check-label">Nunca</label></div>
+                            <div class="form-check"><input required class="form-check-input " type="radio" name="q4" value="Siempre"> <label class="form-check-label">Siempre</label></div>
+                            <div class="form-check"><input required class="form-check-input " type="radio" name="q4" value="A veces"> <label class="form-check-label">A veces</label></div>
+                            <div class="form-check"><input required class="form-check-input " type="radio" name="q4" value="Casi nunca"> <label class="form-check-label">Casi nunca</label></div>
+                            <div class="form-check"><input required class="form-check-input " type="radio" name="q4" value="Nunca"> <label class="form-check-label">Nunca</label></div>
                         </div>
 
                     </div>

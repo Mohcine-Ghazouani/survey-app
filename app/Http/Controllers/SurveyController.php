@@ -47,4 +47,35 @@ class SurveyController extends Controller
 
         return view('admin.index', compact('surveys'));
     }
+
+    public function teacherStats($name)
+    {
+        $surveys = Survey::where('teacher_name', $name)->get();
+
+        // total responses
+        $total = $surveys->count();
+
+        if ($total == 0) {
+            return back()->with('error', 'No data for this teacher');
+        }
+
+        // function to calculate percentages
+        function calculate($collection, $field)
+        {
+            $counts = $collection->groupBy($field)->map->count();
+
+            return $counts->map(function ($count) use ($collection) {
+                return round(($count / $collection->count()) * 100, 2);
+            });
+        }
+
+        $stats = [
+            'q1' => calculate($surveys, 'q1'),
+            'q2' => calculate($surveys, 'q2'),
+            'q3' => calculate($surveys, 'q3'),
+            'q4' => calculate($surveys, 'q4'),
+        ];
+
+        return view('admin.stats', compact('stats', 'name'));
+    }
 }
