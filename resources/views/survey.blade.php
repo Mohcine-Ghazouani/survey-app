@@ -170,6 +170,26 @@
         }
 
         .submit-btn:hover { background: #a93226; transform: translateY(-1px); }
+
+        .ar { font-weight: 500; color: #6b6560; }
+        .section-title .ar { display: block; font-family: 'Source Sans 3', sans-serif; font-size: 0.95rem; margin-top: 0.2rem; }
+        .q-text-ar {
+            font-size: 13px; color: #6b6560; line-height: 1.6;
+            margin: -0.5rem 0 0.75rem; text-align: right;
+        }
+        .text-answer {
+            width: 100%; padding: 0.6rem 0.85rem;
+            font-family: 'Source Sans 3', sans-serif; font-size: 14px;
+            background: #faf8f5; border: 0.5px solid #d5cdc4; border-radius: 8px;
+            outline: none; resize: vertical;
+        }
+        .text-answer:focus { border-color: #c0392b; background: #fff; }
+        .field-error { color: #c0392b; font-size: 12px; margin-top: 0.4rem; }
+        .error-summary {
+            background: #fdecea; border: 0.5px solid #c0392b; border-radius: 10px;
+            padding: 0.75rem 1rem; font-size: 13px; color: #a93226; text-align: center;
+        }
+        .error-summary span { display: block; }
     </style>
 </head>
 
@@ -191,99 +211,92 @@
             <div class="divider"></div>
         </div>
 
+        @if($errors->any())
+            <div class="error-summary">
+                Por favor, revise las respuestas marcadas.
+                <span lang="ar" dir="rtl">يرجى مراجعة الإجابات المشار إليها.</span>
+            </div>
+        @endif
+
         {{-- INFO --}}
         <div class="s-card">
             <p class="section-label">Información del alumno</p>
 
             <div class="field-row">
                 <div class="field-group">
-                    <label>Edad</label>
-                    <input type="number" name="age" placeholder="Ej. 24" required>
+                    <label>Edad <span class="ar" lang="ar">السن</span></label>
+                    <input type="number" name="age" placeholder="Ej. 24" value="{{ old('age') }}" required>
                 </div>
                 <div class="field-group">
-                    <label>Fecha</label>
-                    <input type="date" name="date" required>
+                    <label>Fecha <span class="ar" lang="ar">التاريخ</span></label>
+                    <input type="date" name="date" value="{{ old('date') }}" required>
                 </div>
             </div>
 
             <div class="field-row">
                 <div class="field-group">
-                    <label>Idioma que estudia</label>
-                    <input type="text" name="language" placeholder="Ej. Español" required>
+                    <label>Idioma que estudia <span class="ar" lang="ar">اللغة التي تدرسها</span></label>
+                    <input type="text" name="language" placeholder="Ej. Español" value="{{ old('language') }}" required>
                 </div>
                 <div class="field-group">
-                    <label>Nivel</label>
-                    <select name="level">
+                    <label>Nivel <span class="ar" lang="ar">مستوى</span></label>
+                    <select name="level" required>
                         <option value="">— Seleccione —</option>
-                        <option value="1">A1</option>
-                        <option value="2">A2</option>
-                        <option value="3">B1</option>
+                        <option value="A1" @selected(old('level') === 'A1')>A1</option>
+                        <option value="A2" @selected(old('level') === 'A2')>A2</option>
+                        <option value="B1" @selected(old('level') === 'B1')>B1</option>
                     </select>
                 </div>
             </div>
 
             <div class="field-group">
-                <label>Nombre del profesor/a</label>
-                <input type="text" name="teacher_name" placeholder="Nombre completo" required>
+                <label>Nombre del profesor/a <span class="ar" lang="ar">اسم الأستاذ</span></label>
+                <input type="text" name="teacher_name" placeholder="Nombre completo" value="{{ old('teacher_name') }}" required>
             </div>
 
-            <div class="anon-note">Esta encuesta es completamente anónima</div>
+            <div class="anon-note">Esta encuesta es completamente anónima<br><span lang="ar" dir="rtl">إجاباتك في هذا الاستبيان ستبقى مجهولة الهوية</span></div>
         </div>
 
         {{-- QUESTIONS --}}
-        <div class="s-card">
-            <h2 class="section-title">Evaluación del profesorado</h2>
+        @foreach($sections as $section)
+            <div class="s-card">
+                <h2 class="section-title">
+                    {{ $section['title'] }}
+                    <span class="ar" dir="rtl" lang="ar">{{ $section['title_ar'] }}</span>
+                </h2>
 
-            <div class="question-block">
-                <span class="q-number">PREGUNTA 1</span>
-                <p class="q-text">¿El profesor/a muestra un conocimiento adecuado del idioma que enseña?</p>
-                <div class="radio-group">
-                    <label class="radio-option"><input type="radio" name="q1" value="Muy adecuado" required> Muy adecuado</label>
-                    <label class="radio-option"><input type="radio" name="q1" value="Adecuado"> Adecuado</label>
-                    <label class="radio-option"><input type="radio" name="q1" value="Poco adecuado"> Poco adecuado</label>
-                    <label class="radio-option"><input type="radio" name="q1" value="Inadecuado"> Inadecuado</label>
-                </div>
+                @foreach($section['questions'] as $key => $question)
+                    @if(! $loop->first)
+                        <hr class="q-separator">
+                    @endif
+
+                    <div class="question-block">
+                        <span class="q-number">PREGUNTA {{ $loop->iteration }}</span>
+                        <p class="q-text">{{ $question['text'] }}</p>
+                        <p class="q-text-ar" dir="rtl" lang="ar">{{ $question['text_ar'] }}</p>
+
+                        @if($question['type'] === 'choice')
+                            <div class="radio-group">
+                                @foreach($question['options'] as $value => $labelAr)
+                                    <label class="radio-option">
+                                        <input type="radio" name="{{ $key }}" value="{{ $value }}"
+                                            @checked(old($key) === $value) @required($loop->first)>
+                                        <span>{{ $value }} <span class="ar" lang="ar">/ {{ $labelAr }}</span></span>
+                                    </label>
+                                @endforeach
+                            </div>
+                        @else
+                            <textarea name="{{ $key }}" rows="3" class="text-answer"
+                                placeholder="Opcional / اختياري">{{ old($key) }}</textarea>
+                        @endif
+
+                        @error($key)
+                            <p class="field-error">{{ $message }}</p>
+                        @enderror
+                    </div>
+                @endforeach
             </div>
-
-            <hr class="q-separator">
-
-            <div class="question-block">
-                <span class="q-number">PREGUNTA 2</span>
-                <p class="q-text">¿El docente cumple con los horarios y la puntualidad establecidos para las clases?</p>
-                <div class="radio-group">
-                    <label class="radio-option"><input type="radio" name="q2" value="Siempre" required> Siempre</label>
-                    <label class="radio-option"><input type="radio" name="q2" value="A veces"> A veces</label>
-                    <label class="radio-option"><input type="radio" name="q2" value="Casi nunca"> Casi nunca</label>
-                    <label class="radio-option"><input type="radio" name="q2" value="Nunca"> Nunca</label>
-                </div>
-            </div>
-
-            <hr class="q-separator">
-
-            <div class="question-block">
-                <span class="q-number">PREGUNTA 3</span>
-                <p class="q-text">¿El profesor/a se muestra accesible y dispuesto a resolver dudas en clase?</p>
-                <div class="radio-group">
-                    <label class="radio-option"><input type="radio" name="q3" value="Siempre" required> Siempre</label>
-                    <label class="radio-option"><input type="radio" name="q3" value="A veces"> A veces</label>
-                    <label class="radio-option"><input type="radio" name="q3" value="Casi nunca"> Casi nunca</label>
-                    <label class="radio-option"><input type="radio" name="q3" value="Nunca"> Nunca</label>
-                </div>
-            </div>
-
-            <hr class="q-separator">
-
-            <div class="question-block">
-                <span class="q-number">PREGUNTA 4</span>
-                <p class="q-text">¿El docente utiliza una variedad de recursos y materiales para hacer las clases interesantes y dinámicas?</p>
-                <div class="radio-group">
-                    <label class="radio-option"><input type="radio" name="q4" value="Siempre" required> Siempre</label>
-                    <label class="radio-option"><input type="radio" name="q4" value="A veces"> A veces</label>
-                    <label class="radio-option"><input type="radio" name="q4" value="Casi nunca"> Casi nunca</label>
-                    <label class="radio-option"><input type="radio" name="q4" value="Nunca"> Nunca</label>
-                </div>
-            </div>
-        </div>
+        @endforeach
 
         <button type="submit" class="submit-btn">Enviar encuesta &rarr;</button>
 

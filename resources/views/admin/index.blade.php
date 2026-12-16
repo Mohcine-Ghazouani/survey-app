@@ -189,6 +189,9 @@
 
         .btn-info:hover { background: #c0392b; color: #fff; }
 
+        td { white-space: nowrap; }
+        td.text-cell { white-space: normal; min-width: 180px; text-align: left; }
+
         .footer-note {
             text-align: center;
             margin-top: 1.75rem;
@@ -229,10 +232,9 @@
                             <th>Language</th>
                             <th>Level</th>
                             <th>Teacher</th>
-                            <th>Q1</th>
-                            <th>Q2</th>
-                            <th>Q3</th>
-                            <th>Q4</th>
+                            @foreach($questions as $key => $question)
+                                <th title="{{ $question['text'] }}">{{ strtoupper($key) }}</th>
+                            @endforeach
                             <th>Date</th>
                             <th>Stats</th>
                         </tr>
@@ -245,20 +247,21 @@
                                 <td>{{ $survey->language }}</td>
                                 <td>{{ $survey->level }}</td>
                                 <td>{{ $survey->teacher_name }}</td>
-                                <td>{{ $survey->q1 }}</td>
-                                <td>{{ $survey->q2 }}</td>
-                                <td>{{ $survey->q3 }}</td>
-                                <td>{{ $survey->q4 }}</td>
+                                @foreach($questions as $key => $question)
+                                    <td @if($question['type'] === 'text') class="text-cell" title="{{ $survey->$key }}" @endif>
+                                        {{ $question['type'] === 'text' ? \Illuminate\Support\Str::limit($survey->$key, 40) : $survey->$key }}
+                                    </td>
+                                @endforeach
                                 <td>{{ $survey->date }}</td>
                                 <td>
-                                    <a href="/admin/teacher/{{ $survey->teacher_name }}" class="btn-info btn-sm">
+                                    <a href="/admin/teacher/{{ rawurlencode($survey->teacher_name) }}" class="btn-info btn-sm">
                                         Stats
                                     </a>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="10" style="color:#6b6560; padding:1.5rem;">No data yet</td>
+                                <td colspan="{{ 7 + count($questions) }}" style="color:#6b6560; padding:1.5rem;">No data yet</td>
                             </tr>
                         @endforelse
                     </tbody>

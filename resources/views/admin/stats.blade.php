@@ -74,7 +74,8 @@
         .stats-wrap {
             max-width: 640px;
             margin: 0 auto;
-            margin-top: 2%
+            margin-top: 2%;
+            padding-bottom: 3rem;
         }
 
         .top-bar {
@@ -167,6 +168,23 @@
         }
 
         .bar-fill.low { background: #d5cdc4; }
+
+        .total-note { font-size: 13px; color: #6b6560; margin: -1rem 0 1.5rem; }
+
+        .section-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem; color: #1a1714;
+            margin: 2rem 0 1rem;
+        }
+
+        .comment {
+            font-size: 13px; color: #4a4540; line-height: 1.5;
+            padding: 0.6rem 0.85rem; margin-bottom: 0.5rem;
+            background: #faf8f5; border-radius: 8px;
+            white-space: pre-line;
+        }
+
+        .empty-note { font-size: 13px; color: #a09890; }
     </style>
 </head>
 
@@ -180,26 +198,43 @@
         <h1 class="page-title">Estadísticas &mdash; <span>{{ $name }}</span></h1>
     </div>
 
-    @php $i = 1; @endphp
-    @foreach($stats as $question => $answers)
-        <div class="q-card">
-            <p class="q-label">Pregunta {{ $i++ }}</p>
-            <p class="q-title">{{ $question }}</p>
+    <p class="total-note">{{ $total }} {{ $total === 1 ? 'respuesta' : 'respuestas' }}</p>
 
-            @foreach($answers as $answer => $percentage)
-                <div class="bar-row">
-                    <div class="bar-meta">
-                        <span class="bar-label">{{ $answer }}</span>
-                        <span class="bar-pct">{{ $percentage }}%</span>
-                    </div>
-                    <div class="bar-track">
-                        <div class="bar-fill {{ $percentage < 20 ? 'low' : '' }}"
-                             style="width: {{ $percentage }}%">
-                        </div>
-                    </div>
-                </div>
-            @endforeach
-        </div>
+    @foreach($sections as $section)
+        <h2 class="section-heading">{{ $section['title'] }}</h2>
+
+        @foreach($section['questions'] as $key => $question)
+            <div class="q-card">
+                <p class="q-label">Pregunta {{ $loop->iteration }}</p>
+                <p class="q-title">{{ $question['text'] }}</p>
+
+                @if($question['type'] === 'choice')
+                    @if($question['answered'] === 0)
+                        <p class="empty-note">Sin respuestas todavía</p>
+                    @else
+                        @foreach($question['percentages'] as $answer => $percentage)
+                            <div class="bar-row">
+                                <div class="bar-meta">
+                                    <span class="bar-label">{{ $answer }}</span>
+                                    <span class="bar-pct">{{ $percentage }}%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill {{ $percentage < 20 ? 'low' : '' }}"
+                                         style="width: {{ $percentage }}%">
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    @endif
+                @else
+                    @forelse($question['answers'] as $answer)
+                        <p class="comment">{{ $answer }}</p>
+                    @empty
+                        <p class="empty-note">Sin comentarios</p>
+                    @endforelse
+                @endif
+            </div>
+        @endforeach
     @endforeach
 
 </div>

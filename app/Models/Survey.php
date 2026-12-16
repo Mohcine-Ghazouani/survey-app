@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Arr;
 
 class Survey extends Model
 {
@@ -12,9 +13,21 @@ class Survey extends Model
         'language',
         'level',
         'teacher_name',
-        'q1',
-        'q2',
-        'q3',
-        'q4'
     ];
+
+    public function __construct(array $attributes = [])
+    {
+        // Every question in config/survey.php is a column on this table.
+        $this->fillable = array_merge($this->fillable, array_keys(self::questions()));
+
+        parent::__construct($attributes);
+    }
+
+    /**
+     * All questions from config/survey.php, keyed by column name.
+     */
+    public static function questions(): array
+    {
+        return Arr::collapse(Arr::pluck(config('survey.sections'), 'questions'));
+    }
 }
